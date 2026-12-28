@@ -1,7 +1,7 @@
 // Network first: cached files are an offline fallback, never the online source of truth.
-const CACHE = 'nurlan-pwa-v4-network-first';
+const CACHE = 'nurlan-pwa-v5-20261228';
 const PREFIX = 'nurlan-';
-const CORE = ['./', './index.html', './styles.css', './script.js', './manifest.webmanifest'];
+const CORE = ['./', './index.html', './styles.css', './script.js', './manifest.webmanifest', './assets/talaya-reka.webp', './assets/event-2027-01-14-ridada.webp'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

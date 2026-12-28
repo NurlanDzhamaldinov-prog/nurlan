@@ -43,6 +43,22 @@
   matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches && menuOpen)setMenu(false,false);});
   window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
   header.classList.toggle('scrolled',scrollY>40);
+  // Keep the published programme current: move dated events to the archive after they end.
+  function refreshEvents() {
+    const event = $('#ridada-event');
+    if (!event || Date.now() < Date.parse(event.dataset.eventEnd)) return;
+    if (event.classList.contains('event-upcoming')) {
+      event.classList.remove('event-upcoming');
+      event.querySelector('.event-contact')?.remove();
+      $('#events-archive').prepend(event);
+      $('#upcoming-events').hidden = true;
+      $('#no-upcoming').hidden = false;
+      if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
+    }
+  }
+  refreshEvents();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshEvents(); });
+  $('#copyright-year').textContent = String(new Date().getFullYear());
   setLanguage(lang);
 
   // A sleeve preview follows both pointer and keyboard selection. Links remain native.
